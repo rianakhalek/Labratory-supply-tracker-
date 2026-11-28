@@ -1,103 +1,10 @@
-# Beginning Feature 1:
+from SupplyItem import SupplyItem
+from Feature1 import add_item, search_by_item, search_by_location
+from Feature2 import issue_stock, add_stock
+from Feature3 import transfer_stock
+from Feature4 import restock_report
 
-class SupplyItem:
-    def __init__(self, item_id, name, unit_cost, min_stock, locations):
-        self.item_id = item_id
-        self.name = name
-        self.unit_cost = unit_cost
-        self.min_stock = min_stock
-        self.locations = locations
-
-    def total_stock(self):
-        return sum(self.locations.values())
-
-    def is_stock_below_min(self):
-        return self.total_stock() < self.min_stock
-
-
-     
-    #incorporating feature 2 in SupplyItem
-    #Feature 2: Issuing and recieving stock
-    
-    def issue_stock(self, location, quantity):
-        if quantity <= 0:
-            return False
-
-        if location not in self.locations:
-            return False
-
-        if quantity > self.locations[location]:
-            return False
-
-        self.locations[location] -= quantity
-        return True
-
-    def add_stock(self, location, quantity):
-        if quantity <= 0:
-            return False
-
-        if location not in self.locations:
-            return False
-
-        self.locations[location] += quantity
-        return True
-
-    #incorporating feature 3 in SupplyItem
-    #Feature 3: Transfer Stock
-    
-    def transfer_stock(self, from_location, to_location, quantity):
-        if quantity <= 0:
-            return False
-
-        if from_location not in self.locations:
-            return False
-
-        if not to_location:
-            return False
-
-        if quantity > self.locations[from_location]:
-            return False
-        
-        if from_location == to_location:
-            return False
-
-        self.locations[from_location] -= quantity
-        self.locations[to_location] = self.locations.get(to_location, 0) + quantity
-
-        return True
-
-#Continuing Feature 1 below, outside SupplyItem 
-
-def add_item(items, new_item):
-    for item in items:
-        if item.item_id == new_item.item_id:
-            return False
-
-    items.append(new_item)
-    return True
-
-
-def search_by_location(items, location):
-    matches = []
-
-    for item in items:
-        if location in item.locations:
-            matches.append((item, item.locations[location]))
-
-    return matches
-
-
-def search_by_item(items, term):
-    matches = []
-    clean_term = term.strip().lower()
-
-    for item in items:
-        if item.item_id.lower() == clean_term or clean_term in item.name.lower():
-            matches.append(item)
-
-    return matches
-
-#Main Program Input, outside SupplyItem:
+#Main Program Inputs, outside SupplyItem:
 
 num_of_items = int(input("Number of items:"))
 items = []
@@ -125,3 +32,151 @@ for i in range(num_of_items):
             print("The item", item.name, "was added successfully.")
         else:
             print("An item with ID", item.item_id, "already exists. Item was not added.")
+
+#Program Menu
+#Lab Supply Issues
+
+print("Lab Supply Issues:")
+print("1. Display all items")
+print("2. Search by item")
+print("3. Search by location")
+print("4. Check total stock")
+print("5. Check minimum stock")
+print("6. Issue stock")
+print("7. Add stock")
+print("8. Transfer stock")
+print("9. Exit")
+
+choice = input("Enter your choice:").strip()
+
+while choice != "9":
+    if choice == "1":
+        if items:
+            for item in items:
+                print("Items:")
+                print("Item ID:", item.item_id)
+                print("Name:", item.name)
+                print("Unit Cost:", item.unit_cost)
+                print("Minimum Stock:", item.min_stock)
+                print("Locations:", item.locations)
+                print("------------------------------")
+        else:
+            print("No items available.")
+
+    elif choice == "2":
+        term = input("Enter item name or ID to search: ")
+        matches = search_by_item(items, term)
+
+        if matches:
+            for item in matches:
+                print(item.name, item.item_id, "$", item.unit_cost, "was found in", item.locations.keys())
+        else:
+            print("No matching items were found.")
+
+    elif choice == "3":
+        location = input("Enter location to search in: ")
+        matches = search_by_location(items, location)
+
+        if matches:
+            for item, quantity in matches:
+                print(item.name, "with ID", item.item_id,
+                      "has", quantity, "units in", location)
+        else:
+            print("No items were found in", location)
+
+    elif choice == "4":
+        new_item_id = input("Enter item ID:")
+        found = False
+
+        for item in items:
+            if item.item_id == new_item_id:
+                print("Total stock of", item.name, item.item_id,":", item.total_stock())
+                found = True
+
+        if not found:
+            print("Item not found.")
+
+    elif choice == "5":
+        item_id = input("Enter item ID:")
+        found = False
+
+        for item in items:
+            if item.item_id == item_id:
+                if item.is_stock_below_min():
+                    print("Stock is below minimum.")
+                else:
+                    print("Stock is sufficient.")
+                found = True
+
+        if not found:
+            print("Item not found.")
+
+    elif choice == "6":
+        item_id = input("Enter item ID:")
+        found = False
+
+        for item in items:
+            if item.item_id == item_id:
+                location = input("Enter location:")
+                quantity = int(input("Enter quantity to issue:"))
+
+                if item.issue_stock(location, quantity):
+                    print(quantity, "units of", item.name, "were issued successfully from", location)
+                else:
+                    print("Unable to issue stock.")
+
+                found = True
+
+        if not found:
+            print("Item not found.")
+
+    elif choice == "7":
+        item_id = input("Enter item ID:")
+        found = False
+
+        for item in items:
+            if item.item_id == item_id:
+                location = input("Enter location to add to:")
+                quantity = int(input("Enter quantity to add:"))
+
+                if item.add_stock(location, quantity):
+                    print("Stock added successfully.")
+                else:
+                    print("Unable to add stock.")
+
+                found = True
+
+        if not found:
+            print("Item not found.")
+
+    elif choice == "8":
+        item_id = input("Enter item ID:")
+        found = False
+
+        for item in items:
+            if item.item_id == item_id:
+                from_location = input("Enter location to transfer from:")
+                to_location = input("Enter location to transfer to:")
+                quantity = int(input("Enter quantity to transfer:"))
+
+                if item.transfer_stock(from_location, to_location, quantity):
+                    print("Stock transferred successfully.")
+                else:
+                    print("Unable to transfer stock.")
+
+                found = True
+
+        if not found:
+            print("Item not found.")
+
+    else:
+        print("Invalid choice.")
+
+    choice = input("Enter your choice:").strip()
+
+print("Exiting program.")
+ 
+        
+
+
+   
