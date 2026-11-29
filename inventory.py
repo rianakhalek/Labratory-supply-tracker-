@@ -5,3 +5,9 @@ class SupplyItem:
         self.unit_cost = unit_cost
         self.min_stock = min_stock
         self.locations = locations
+
+    def total_stock(self):
+        return sum(self.locations.values())
+
+    def is_stock_below_min(self):
+        return self.total_stock() < self.min_stock
