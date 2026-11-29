@@ -1,18 +1,6 @@
-class SupplyItem:
-    def __init__(self, item_id, name, unit_cost, min_stock, locations):
-        self.item_id = item_id
-        self.name = name
-        self.unit_cost = unit_cost
-        self.min_stock = min_stock
-        self.locations = locations
+from SupplyItem import SupplyItem
 
-    def total_stock(self):
-        return sum(self.locations.values())
 
-    def is_stock_below_min(self):
-       return self.total_stock() < self.min_stock()
-       
-        
 def add_item(items, new_item):
     for item in items:
         if item.item_id == new_item.item_id:
@@ -24,11 +12,13 @@ def add_item(items, new_item):
 
 def search_by_location(items, location):
     matches = []
+    clean_location = location.strip().lower()
 
     for item in items:
-        if location in item.locations:
-            matches.append((item, item.locations[location]))
-
+        for loc in item.locations:
+            if clean_location == loc.lower():
+                matches.append((item, item.locations[loc]))
+                
     return matches
 
 
@@ -41,5 +31,4 @@ def search_by_item(items, term):
             matches.append(item)
 
     return matches
-    
 
