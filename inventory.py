@@ -1,13 +1,30 @@
-class SupplyItem:
-    def __init__(self, item_id, name, unit_cost, min_stock, locations):
-        self.item_id = item_id
-        self.name = name
-        self.unit_cost = unit_cost
-        self.min_stock = min_stock
-        self.locations = locations
+from SupplyItem import SupplyItem
 
-    def total_stock(self):
-        return sum(self.locations.values())
 
-    def is_stock_below_min(self):
-        return self.total_stock() < self.min_stock
+def transfer_stock(item, from_location, to_location, quantity):
+    if quantity <= 0:
+        return False
+    
+    if from_location.strip() == "" or to_location.strip() == "":
+        return False
+    
+    for loc in item.locations:
+        if loc.lower() == from_location.lower():
+            from_location = loc
+            
+        if loc.lower() == to_location.lower():
+            to_location = loc
+
+    if from_location not in item.locations:
+        return False
+
+    if quantity > item.locations[from_location]:
+        return False
+
+    if from_location == to_location:
+        return False
+
+    item.locations[from_location] -= quantity
+    item.locations[to_location] = item.locations.get(to_location, 0) + quantity
+
+    return True
