@@ -123,7 +123,7 @@ while choice != "12":
         if matches:
             for item, quantity in matches:
                 for loc in item.locations:
-                    if loc.lower() == location.strip().lower():
+                    if loc.strip().lower() == location.strip().lower():
                         print(item.name, "with ID", item.item_id,
                       "has", quantity, "units in", loc)
         else:
@@ -171,7 +171,10 @@ while choice != "12":
                     continue
                 
                 if issue_stock(item, location, quantity):
-                    print(quantity, "units of", item.name, "were issued successfully from", location)
+                    for loc in item.locations:
+                        if loc.strip().lower() == location.strip().lower():
+                           location = loc
+                           print(f"{quantity} units of {item.name} were issued successfully from {location}")
                 else:
                     print("Unable to issue stock.")
 
@@ -223,10 +226,10 @@ while choice != "12":
                 original_to = to_location
                 
                 for loc in item.locations:
-                    if loc.lower() == from_location.strip().lower():
+                    if loc.strip().lower() == from_location.strip().lower():
                         original_from = loc
                         
-                    if loc.lower() == to_location.strip().lower():
+                    if loc.strip().lower() == to_location.strip().lower():
                         original_to = loc
                         
                 if transfer_stock(item, from_location, to_location, quantity):
