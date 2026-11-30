@@ -9,7 +9,7 @@ def transfer_stock(item, from_location, to_location, quantity):
         return False
     
     for loc in item.locations:
-        if loc.lower() == from_location.lower():
+        if loc.strip().lower() == from_location.strip().lower():
             from_location = loc
             
         if loc.lower() == to_location.lower():
