@@ -22,5 +22,5 @@ How to Test:
 - Test exact boundary values, empty records, and a missing save file.
 
 Who Did What: 
-- Riana: [To be updated ]
-- Nai: [To be updated] 
+- Riana: [Feature 1, Feauture 2]
+- Nai: [Feature 3,Feature 4] 
