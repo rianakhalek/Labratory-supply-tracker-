@@ -2,7 +2,7 @@
 
 How to Run: 
 
-1. Open the project folder in Spyder.
+1. Open each file in order on Spyder. (SupplyItem.py, Feature1.py, Feature2.py, Feature3.py, Feature4.py, Feature5.py, main.py)
 2. Run main.py
 3. Enter the number of items and their details when prompted.
 4. Use the numbered menu to manage lab supplies across different locations.
