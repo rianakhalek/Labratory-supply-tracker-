@@ -16,7 +16,7 @@ def search_by_location(items, location):
 
     for item in items:
         for loc in item.locations:
-            if clean_location == loc.lower():
+            if clean_location == loc.strip().lower():
                 matches.append((item, item.locations[loc]))
                 
     return matches
@@ -31,5 +31,6 @@ def search_by_item(items, term):
             matches.append(item)
 
     return matches
+
 
 
