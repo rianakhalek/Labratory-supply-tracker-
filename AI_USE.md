@@ -5,5 +5,5 @@
 
 ## Nai
 - Tool used: ChatGPT
-- Question asked: Gave the picture of flowcharts drawn and asked to convert it to an image neatly.
-- Help received: Flowcharts became neat images
+- Question asked: Gave the picture of flowcharts drawn and asked to convert it to an image neatly. Asked for help with test ideas.
+- Help received: Flowcharts became neat images. Examples of tests to try out.
